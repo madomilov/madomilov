@@ -48,13 +48,6 @@ I'm a second-year computer engineering student at the University of Lleida. I bu
 
 ## How the maze works
 
-My old README was a C++ class with no `main()`, so it never ran. This one does. Your issue starts a GitHub Action that compiles [`me.cpp`](me.cpp), plays your move, draws the board as an SVG and commits it here. It needs nothing beyond the standard library, and the score is kept like this:
+Each move is a GitHub issue. A GitHub Action compiles [`me.cpp`](me.cpp), plays the move and redraws the board.
 
-```cpp
-if (here == '.') {
-    g.c++;
-    r.ate++;
-}
-```
-
-`segfault` runs straight at him. `off-by-one` heads for where he was one move ago. Picking up a project scares them both for a few moves. The labels are drawn in Hershey Simplex, the font `cv2.putText` uses.
+Eat everything to finish the level, and avoid the two bugs. Picking up a project scares them for a few moves.
