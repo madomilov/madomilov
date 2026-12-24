@@ -1,13 +1,13 @@
 <!-- maze:start (written by me.cpp) -->
-<img src="maze/board-5.svg" width="100%" alt="A Pac-Man maze whose walls spell TIMUR, drawn as if an object detector were watching it. Pac-Man is labelled timur, two bugs chase him, and five of my projects are pickups.">
+<img src="maze/board-6.svg" width="100%" alt="A Pac-Man maze whose walls spell TIMUR, drawn as if an object detector were watching it. Pac-Man is labelled timur, two bugs chase him, and five of my projects are pickups.">
 
 <p align="center">
 <a href="https://github.com/madomilov/madomilov/issues/new?title=move%3A+left&body=Press+Create+and+the+maze+does+the+rest."><img src="maze/keys/left.svg" height="44" alt="Move left"></a>
 <a href="https://github.com/madomilov/madomilov/issues/new?title=move%3A+up&body=Press+Create+and+the+maze+does+the+rest."><img src="maze/keys/up.svg" height="44" alt="Move up"></a>
-<a href="https://github.com/madomilov/madomilov/issues/new?title=move%3A+down&body=Press+Create+and+the+maze+does+the+rest."><img src="maze/keys/down.svg" height="44" alt="Move down"></a>
+<a href="https://github.com/madomilov/madomilov/issues/new?title=move%3A+right&body=Press+Create+and+the+maze+does+the+rest."><img src="maze/keys/right.svg" height="44" alt="Move right"></a>
 </p>
 
-<p align="center">Pick a direction, press Create on the issue it opens, and come back in a minute.<br>Last move: up, by <a href="me.cpp">me.cpp</a>. Best score: 37, by <a href="me.cpp">me.cpp</a>.</p>
+<p align="center">Pick a direction, press Create on the issue it opens, and come back in a minute.<br>Last move: down, by <a href="https://github.com/madomilov">@madomilov</a>. Best score: 37, by <a href="me.cpp">me.cpp</a>.</p>
 <!-- maze:end -->
 
 ## Hi, I'm Timur

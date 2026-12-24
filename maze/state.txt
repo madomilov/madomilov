@@ -22,3 +22,4 @@ move up me.cpp
 move left me.cpp
 move left me.cpp
 move up me.cpp
+move down madomilov
