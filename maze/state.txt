@@ -1,0 +1,24 @@
+c 0
+best 0
+level 1
+moves 0
+tick 0
+brave 0
+me 4 6 3
+was 4 6
+bug 16 0
+bug 12 0
+bestBy me.cpp
+map
+.....2...............
+.TTT.I.MMMMM.U.U.RRR.
+.#T1.I.M3M.M.U.U.RoR.
+.#T#.I.M.M.M.U.U.RRR.
+.#T#.I.M.M.M.U4U.R5R.
+.#T#.I.M.M.M.UUU.R.R.
+.....................
+move right me.cpp
+move up me.cpp
+move left me.cpp
+move left me.cpp
+move up me.cpp

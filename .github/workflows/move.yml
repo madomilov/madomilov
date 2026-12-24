@@ -1,0 +1,56 @@
+name: Maze
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'move:')
+    # One game at a time. Each run plays every move that is waiting, so none gets lost if a run is skipped.
+    concurrency: maze
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Compile
+        run: g++ -std=c++20 -O2 me.cpp -o me
+
+      - name: Play every waiting move, oldest first
+        run: |
+          mkdir replies
+          # Only titles that are exactly "move: <direction>" get through, so nothing typed by a visitor reaches the shell.
+          gh api "repos/$REPO/issues?state=open&sort=created&direction=asc&per_page=100" --jq '
+            .[] | select(.pull_request == null)
+                | (.title | capture("^move: (?<dir>left|up|down|right)$")) as $m
+                | "\(.number) \($m.dir) \(.user.login)"' > waiting.txt
+          while read -r number dir player; do
+            ./me move "$dir" "$player" > "replies/$number" || echo "That move did not work, sorry." > "replies/$number"
+          done < waiting.txt
+
+      - name: Save the board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md maze
+          git diff --cached --quiet && exit 0
+          git commit -m "Move $(grep '^move' maze/state.txt | tail -n 1 | cut -d' ' -f2) by $(grep '^move' maze/state.txt | tail -n 1 | cut -d' ' -f3)"
+          git pull --rebase
+          git push
+
+      - name: Answer and close the issues
+        run: |
+          for reply in replies/*; do
+            [ -e "$reply" ] || continue
+            gh issue close "$(basename "$reply")" --repo "$REPO" --comment "$(cat "$reply")"
+          done
