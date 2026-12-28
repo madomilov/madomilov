@@ -8,7 +8,7 @@ me 4 6 3
 was 4 6
 bug 16 0
 bug 12 0
-bestBy me.cpp
+bestBy OctaBn
 map
 .....2...............
 .TTT.I.MMMMM.U.U.RRR.
@@ -23,4 +23,5 @@ move left me.cpp
 move left me.cpp
 move up me.cpp
 move down madomilov
+move right OctaBn
 move right OctaBn
